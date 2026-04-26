@@ -1,0 +1,23 @@
+HELP.md
+# Pastas de Build (essencial ignorar)
+.gradle/
+build/
+bin/
+
+# Configurações do IDE (IntelliJ, VS Code, etc.)
+.idea/
+.settings/
+.vscode/
+*.iml
+*.iws
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+
+# Configurações sensíveis ou locais
+application-*.properties
+application-*.yml
+.env
+# Opcional: Se você usa application.properties apenas para configs genéricas, pode manter.
+# Se contiver senhas/chaves, ignore e use application-dev.properties localmente.
