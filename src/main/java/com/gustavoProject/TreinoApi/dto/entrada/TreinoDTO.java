@@ -1,4 +1,4 @@
-package com.gustavoProject.TreinoApi.dto;
+package com.gustavoProject.TreinoApi.dto.entrada;
 
 import com.gustavoProject.TreinoApi.entity.Exercicio;
 

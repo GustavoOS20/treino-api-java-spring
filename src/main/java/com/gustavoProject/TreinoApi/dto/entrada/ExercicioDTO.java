@@ -1,4 +1,4 @@
-package com.gustavoProject.TreinoApi.dto;
+package com.gustavoProject.TreinoApi.dto.entrada;
 
 public record ExercicioDTO(
         String nome,
