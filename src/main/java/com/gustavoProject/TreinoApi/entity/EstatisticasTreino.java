@@ -3,6 +3,7 @@ package com.gustavoProject.TreinoApi.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -27,11 +28,7 @@ public class EstatisticasTreino {
     private Integer numeroDeSeries;
     private Integer numeroDeRepeticoes;
     private Double cargaUtilizada;
+    @CreationTimestamp
     private LocalDateTime dataHoraExecucao;
-
-    @PrePersist
-    protected void onCreate() {
-        dataHoraExecucao = LocalDateTime.now();
-    }
 
 }

@@ -17,6 +17,7 @@ public class Treino {
     @SequenceGenerator(name = "treino_seq", sequenceName = "treino_seq", allocationSize = 1)
     @Column(name = "id_treino", nullable = false)
     private Long id;
+    @Column(unique = true, nullable = false)
     private String nome;
 
     @ManyToMany
