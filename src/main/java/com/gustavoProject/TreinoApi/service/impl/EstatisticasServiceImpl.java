@@ -6,6 +6,7 @@ import com.gustavoProject.TreinoApi.dto.saida.EstatisticasTreinoDTOSaida;
 import com.gustavoProject.TreinoApi.entity.EstatisticasTreino;
 import com.gustavoProject.TreinoApi.repository.EstatisticasTreinoRepository;
 import com.gustavoProject.TreinoApi.service.EstatisticasService;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,7 +20,7 @@ public class EstatisticasServiceImpl implements EstatisticasService {
     }
 
     @Override
-    public EstatisticasTreinoDTOSaida estatisticasSalvar(EstatisticasTreinoDTO estatisticasDTO) {
+    public EstatisticasTreinoDTOSaida estatisticasSalvar(@NonNull EstatisticasTreinoDTO estatisticasDTO) {
         EstatisticasTreino estatisticasTreino = new EstatisticasTreino();
         estatisticasTreino.setCargaUtilizada(estatisticasDTO.carga());
         estatisticasTreino.setTreino(estatisticasDTO.nomeTreino());
@@ -38,7 +39,7 @@ public class EstatisticasServiceImpl implements EstatisticasService {
     }
 
     @Override
-    public void estatisticasDeletar(DTOId id) {
+    public void estatisticasDeletar(@NonNull DTOId id) {
         estatisticasTreinoRepository.deleteById(id.id());
     }
 }

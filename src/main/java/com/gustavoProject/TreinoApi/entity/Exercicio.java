@@ -1,6 +1,5 @@
 package com.gustavoProject.TreinoApi.entity;
 
-import com.gustavoProject.TreinoApi.enums.GrupoMuscular;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,8 +18,9 @@ public class Exercicio {
     private String nome;
     private String descricao;
     @Column(nullable = false)
-    private GrupoMuscular grupoMuscular;
-    private String nomeDoGif;
+    private String grupoMuscular;
+    private String urlDoGif;
+    private String equipamento;
 
     public Exercicio() {
     }

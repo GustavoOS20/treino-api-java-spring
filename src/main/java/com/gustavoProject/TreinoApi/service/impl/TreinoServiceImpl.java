@@ -6,6 +6,7 @@ import com.gustavoProject.TreinoApi.entity.Exercicio;
 import com.gustavoProject.TreinoApi.entity.Treino;
 import com.gustavoProject.TreinoApi.repository.TreinoRepository;
 import com.gustavoProject.TreinoApi.service.TreinoService;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -20,7 +21,7 @@ public class TreinoServiceImpl implements TreinoService {
     }
 
     @Override
-    public TreinoDTOSaida treinoSalvar(TreinoDTO treinoDTO) {
+    public TreinoDTOSaida treinoSalvar(@NonNull TreinoDTO treinoDTO) {
         Treino treino = new Treino();
         treino.setNome(treinoDTO.nome());
         List<Exercicio> exercicios = new ArrayList<>(treinoDTO.exercicios());
@@ -30,7 +31,7 @@ public class TreinoServiceImpl implements TreinoService {
     }
 
     @Override
-    public TreinoDTOSaida treinoBuscarPorNome(DTONome nome) {
+    public TreinoDTOSaida treinoBuscarPorNome(@NonNull DTONome nome) {
         Treino treino = treinoRepository.findByNome(nome.nome());
         return new TreinoDTOSaida(treino.getId(), treino.getNome(), treino.getExercicios());
     }
@@ -41,18 +42,25 @@ public class TreinoServiceImpl implements TreinoService {
     }
 
     @Override
-    public void treinoDeletar(DTOId id) {
+    public void treinoDeletar(@NonNull DTOId id) {
         treinoRepository.deleteById(id.id());
     }
 
     @Override
-    public void treinoAtualizarNome(DTOAtualizarNome atualizarNome) {
-        treinoRepository.atualizarNomeTreino(atualizarNome.id(), atualizarNome.nome());
+    public TreinoDTOSaida treinoAtualizarNome(@NonNull DTOId id, @NonNull DTONome atualizarNome) {
+        treinoRepository.atualizarNomeTreino(id.id(), atualizarNome.nome());
+        return new TreinoDTOSaida(id.id(), atualizarNome.nome(), treinoBuscarPorNome(new DTONome(atualizarNome.nome())).exercicios());
     }
 
     @Override
-    public void treinoAtualizarExercicios(DTOAtualizarExercicio atualizarExercicio) {
-        treinoRepository.atualizarExerciciosTreino(atualizarExercicio.id(), atualizarExercicio.exercicios());
+    public TreinoDTOSaida treinoAtualizarExercicios(@NonNull DTOId id ,@NonNull DTOAtualizarExercicio atualizarExercicio) {
+        treinoRepository.atualizarExerciciosTreino(id.id(), atualizarExercicio.exercicios());
+        return new TreinoDTOSaida(id.id(), treinoBuscarPorId(id).nome(), treinoBuscarPorId(id).exercicios());
+    }
+
+    @Override
+    public TreinoDTOSaida treinoBuscarPorId(@NonNull DTOId id) {
+         return treinoRepository.findById(id.id()).map(treino -> new TreinoDTOSaida(treino.getId(), treino.getNome(), treino.getExercicios())).orElseThrow();
     }
 
 }

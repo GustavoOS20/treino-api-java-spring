@@ -4,5 +4,5 @@ import com.gustavoProject.TreinoApi.entity.Exercicio;
 
 import java.util.List;
 
-public record DTOAtualizarExercicio(Long id, List<Exercicio> exercicios) {
+public record DTOAtualizarExercicio(List<Exercicio> exercicios) {
 }
