@@ -1,6 +1,5 @@
 package com.gustavoProject.TreinoApi.runner;
 
-import com.gustavoProject.TreinoApi.dto.entrada.ExercicioDTO;
 import com.gustavoProject.TreinoApi.dto.entrada.ExercicioDTOAPIImport;
 import com.gustavoProject.TreinoApi.entity.Exercicio;
 import com.gustavoProject.TreinoApi.repository.ExercicioRepository;

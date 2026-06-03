@@ -32,6 +32,11 @@ public class TreinoController {
         return treinoService.treinoBuscarPorNome(nome);
     }
 
+    @PostMapping("/buscar/{id}")
+    public TreinoDTOSaida buscarId(@PathVariable DTOId id){
+        return treinoService.treinoBuscarPorId(id);
+    }
+
     @PatchMapping("/alterar_nome/{id}")
     public TreinoDTOSaida alterarNome(@PathVariable DTOId id,@RequestBody DTONome atualizarNome){
         return treinoService.treinoAtualizarNome(id, atualizarNome);
