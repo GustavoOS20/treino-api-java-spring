@@ -31,4 +31,5 @@ COPY --from=build /app/build/libs/*.jar app.jar
 EXPOSE 8080
 
 # Comando que inicia a aplicação
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Deploy no render com limitação de RAM
+ENTRYPOINT ["java", "-Xmx300m", "-jar", "app.jar"]
